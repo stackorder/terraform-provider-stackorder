@@ -1,3 +1,28 @@
+<p align="center">
+  <a href="https://stackorder.io">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset=".github/assets/lockup-dark.svg">
+      <img alt="stackorder" src=".github/assets/lockup-light.svg" height="45">
+    </picture>
+  </a>
+</p>
+
+<p align="center">Lightweight Terraform and OpenTofu orchestration on GitHub Actions.</p>
+
+<p align="center">
+  <a href="https://stackorder.io">Website</a> ·
+  <a href="https://docs.stackorder.io">Documentation</a> ·
+  <a href="https://registry.terraform.io/providers/stackorder/stackorder/latest">Terraform Registry</a> ·
+  <a href="https://search.opentofu.org/provider/stackorder/stackorder/latest">OpenTofu Registry</a> ·
+  <a href="https://github.com/stackorder/stackorder">stackorder/stackorder</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/stackorder/terraform-provider-stackorder/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/stackorder/terraform-provider-stackorder"></a>
+  <a href="LICENSE"><img alt="Licence: Apache-2.0" src="https://img.shields.io/badge/licence-Apache--2.0-blue"></a>
+  <a href="https://github.com/stackorder/terraform-provider-stackorder/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/stackorder/terraform-provider-stackorder/actions/workflows/ci.yml/badge.svg"></a>
+</p>
+
 # terraform-provider-stackorder
 
 Terraform and OpenTofu provider for [Stackorder](https://github.com/stackorder/stackorder): read the outputs another stack shares without reading its state.
@@ -159,3 +184,16 @@ export TF_CLI_CONFIG_FILE="$PWD/dev.tfrc"
 With the override in place, `plan` and `apply` use the local binary and skip version and checksum checks for it. Running `init` is not needed for this provider; if you run it, it installs the published release and records it in the lock file, and `plan` and `apply` still use the local binary. OpenTofu reads the same `dev_overrides` block.
 
 `go run . -debug` starts the provider in debug mode and prints a `TF_REATTACH_PROVIDERS` value; export it in the shell that runs `terraform plan` to use that process, for example under a debugger.
+
+## Repositories
+
+| Repo | Contents |
+|---|---|
+| [`stackorder/stackorder`](https://github.com/stackorder/stackorder) | Server, `stackorder` CLI, embedded web UI, documentation site and deployment Terraform module |
+| [`stackorder/actions`](https://github.com/stackorder/actions) | The `setup`, `resolve`, `plan`, `apply` and `drift` actions and the reusable `plan.yml` and `run.yml` workflows |
+| `stackorder/terraform-provider-stackorder` (this repo) | The `stackorder/stackorder` provider for reading [shared outputs](https://docs.stackorder.io/configuration/outputs) |
+| [`stackorder/example-infra`](https://github.com/stackorder/example-infra) | Example monorepo exercising `stackorder_outputs` and used by the end-to-end tests |
+
+## License
+
+[Apache License 2.0](LICENSE)
